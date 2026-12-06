@@ -3,11 +3,11 @@ import AppContent from './components/AppContent'
 
 function App() {
   return (
-    <>
+    <div className="w-full text-white">
       <Navbar />
       <AppContent />
 
-    </>
+    </div>
   )
 }
 

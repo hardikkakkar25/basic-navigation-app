@@ -7,7 +7,7 @@ function Homepage() {
   }, []);
 
   return (
-    <div id="homepage" className="w-full">
+    <div id="homepage" className="w-full top-[-80px] relative text-white">
       <div
         id="carouselExampleCaptions"
         className="relative"
