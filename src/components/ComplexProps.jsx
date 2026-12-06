@@ -58,16 +58,17 @@ const Users = {
 };
 
 
-function UsersComponent({ user, setUser, themeData, actions }) {
+function UsersComponent({ user, setUser, userIdToRemove, setUserIdToRemove, themeData, actions }) {
   function handleAddUser() {
     const newUser = actions.find((action) => action.type === "ADD_USER").payload;
     setUser((prevUsers) => [...prevUsers, newUser]);
   }
   function handleRemoveUser() {
-    const userIdToRemove = actions.find((action) => action.type === "REMOVE_USER").payload.id;
     const indexToRemove = user.findIndex((u) => u.id === userIdToRemove);
     if (indexToRemove !== -1) {
-      setUser((prevUsers) => prevUsers.filter((u) => u.id !== userIdToRemove));
+      setUser((prevUsers) => {
+        return prevUsers.filter((u) => u.id !== userIdToRemove);
+      });
     }
   }
   function handleChangeTheme() {
@@ -93,19 +94,39 @@ function UsersComponent({ user, setUser, themeData, actions }) {
         Change Theme
       </button>
       <h3 className="text-lg font-semibold mt-4">Actions</h3>
-      <button className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-2 transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer" onClick={handleAddUser}>
-        Add User
-      </button>
-      <button className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded mt-2 transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer" onClick={handleRemoveUser}>
-        Remove User
-      </button>
+      <div className="flex items-center gap-2 mt-2">
+        <button className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer" onClick={handleAddUser}>
+          Add User
+        </button>
+        <button className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer" onClick={handleRemoveUser}>
+          Remove User
+        </button>
+        <div className="flex items-center">
+          <p>Id: </p>
+          <input
+            type="number"
+            id="removeUserId"
+            className="border border-gray-300 rounded px-2 py-1 ml-2"
+            placeholder="Enter User ID"
+            onChange={(e) => {
+              const userIdToRemove = parseInt(e.target.value);
+              setUserIdToRemove(userIdToRemove);
+            }}
+          />
+        </div>
+        <div className="flex items-center gap-2 ml-2">
+          <p>Current Theme Color: </p>
+          <div className="w-6 h-6 rounded-full" style={{ backgroundColor: themeData[0].primaryColor }}></div>
+        </div>
+      </div>
+  
     </div>
   );
 }
 
 function ComplexProps() {
   const [user, setUser] = useState(Users.user);
-
+  const [userIdToRemove, setUserIdToRemove] = useState(null);
   return (
     <div
       className=" bg-white flex flex-col items-center justify-center p-4 m-4 rounded-lg shadow-md m-4 text-black"
@@ -126,6 +147,8 @@ function ComplexProps() {
         <UsersComponent
           user={user}
           setUser={setUser}
+          userIdToRemove={userIdToRemove}
+          setUserIdToRemove={setUserIdToRemove}
           themeData={Users.themeData}
           actions={Users.actions}
         />
