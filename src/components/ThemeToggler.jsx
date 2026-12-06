@@ -1,8 +1,38 @@
+import {useState,useContext,createContext} from "react";
+// create theme context
+const ThemeContext = createContext();
 
-function ThemeToggler() {
+// create a theme providercomponent
+export function ThemeProvider({children}) {
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
+  };
+
   return (
-    <div>ThemeToggler</div>
-  )
+    <ThemeContext.Provider value={{theme, toggleTheme}}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
-export default ThemeToggler
+// create custom hook to use the theme context
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error("useTheme must be used within a ThemeProvider");
+  }
+  return context;
+}
+
+export default function ThemeToggler() {
+  const {theme, toggleTheme} = useTheme();
+
+  return (
+    <div>
+      <p>Current theme: {theme}</p>
+      <button onClick={toggleTheme}>Toggle Theme</button>
+    </div>
+  )
+}

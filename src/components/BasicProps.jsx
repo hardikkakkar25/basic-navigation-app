@@ -1,4 +1,6 @@
-function Button({ Text , Color,Size,Disabled, onClick }) {
+import {  useState } from "react";
+
+function Button({ Text, Color, Size, Disabled, onClick }) {
   return (
     <button
       style={{ backgroundColor: Color }}
@@ -10,14 +12,33 @@ function Button({ Text , Color,Size,Disabled, onClick }) {
     </button>
   );
 }
-import { useState } from "react";
+
 function BasicProps() {
-    const [clickCount, setClickCount] = useState(0);
+  const [clickCount, setClickCount] = useState(0);
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () => {
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+  };
+  const isDark = theme === "dark";
   return (
     <div
-      className=" bg-white flex flex-col items-center justify-center p-4 m-4 rounded-lg shadow-md m-4 text-black"
+      className={`flex flex-col items-center justify-center p-4 m-4 rounded-lg shadow-md ${isDark ? "bg-gray-900 text-white" : "bg-white text-black"}`}
       id="basic-props"
     >
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+        title={`Switch to ${isDark ? "light" : "dark"} theme`}
+        className={`flex items-center gap-2 px-4 py-2 rounded-full border shadow-sm cursor-pointer transition-all duration-300 ease-in-out hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 ${isDark ? "bg-gray-800 border-gray-600 text-yellow-300" : "bg-yellow-50 border-yellow-300 text-yellow-600"}`}
+      >
+        <span className="text-xl" aria-hidden="true">
+          {isDark ? "🌙" : "🌞"}
+        </span>
+        <span className="text-sm font-semibold">
+          {isDark ? "Dark" : "Light"}
+        </span>
+      </button>
       <h1 className="text-3xl font-bold mb-4 mt-4">Basic Props</h1>
       <p className="text-gray-600 mb-4 text-center text-lg">
         Provides a simple example of how to use props in a React component. The
@@ -31,7 +52,7 @@ function BasicProps() {
       <h1 className="text-2xl font-bold m-4">Click Count: {clickCount}</h1>
       <section
         id="basic-props"
-        className="w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 text-black bg-gray-100"
+        className={`w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 ${isDark ? "bg-gray-800 text-white" : "bg-gray-100 text-black"}`}
       >
         <h2 className="text-xl font-bold m-2">
           Different Button Color Variants
@@ -67,7 +88,7 @@ function BasicProps() {
       </section>
       <section
         id="basic-props"
-        className="w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 text-black bg-gray-100"
+        className={`w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 ${isDark ? "bg-gray-800 text-white" : "bg-gray-100 text-black"}`}
       >
         <h2 className="text-xl font-bold m-2">
           Different Button Disabled Variants
@@ -102,7 +123,7 @@ function BasicProps() {
       </section>
       <section
         id="basic-props"
-        className="w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 text-black bg-gray-100"
+        className={`w-full flex items-center justify-between p-4 rounded-lg shadow-md m-4 ${isDark ? "bg-gray-800 text-white" : "bg-gray-100 text-black"}`}
       >
         <h2 className="text-xl font-bold m-2">
           Different Button size Variants
